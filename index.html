@@ -254,7 +254,13 @@ function trCap(t){return t.charAt(0).toLocaleUpperCase("tr")+t.slice(1).toLocale
 
 function start(){
  TOK=tokGet();if(!TOK){loginView();return}
- run("boot",[],function(d){if(d.degistir){changeView(true);return}D=d;D.s=[];D.loaded={};list=null;view="home";render()})}
+ run("boot",[],function(d){if(d.degistir){changeView(true);return}D=d;D.loaded={};
+ if(!D.sn){/* eski sunucu sürümü: tüm liste gelir, sınıf adları buradan çıkarılır */
+  var g={};(D.s||[]).forEach(function(x){g[x.sinif]=1});
+  D.sn=Object.keys(g).sort(function(a,b){return a.localeCompare(b,"tr",{numeric:true})});
+  D.s=D.s||[];D.sn.forEach(function(c){D.loaded[c]=1})}
+ else D.s=[];
+ list=null;view="home";render()})}
 function shell(title,sub){var a=document.getElementById("app");a.textContent="";setTh(null);a.appendChild(h("h1",{},title));if(sub)a.appendChild(h("p",{class:"mut"},sub));return a}
 function loginView(msg){
  var app=shell("Davranış Takip","Kullanıcı kodunuz ve şifrenizle giriş yapın.");
